@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Мой налог. Профи - учет для самозанятых</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Форма входа/регистрации -->
+        <div id="authContainer" class="container">
+            <div class="card auth-card">
+                <div class="logo">
+                    <div class="logo-icon">💰</div>
+                    <h1>Мой налог. Профи</h1>
+                    <p>Автоматизация учета для самозанятых</p>
+                </div>
+
+                <!-- Вкладки входа и регистрации -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="login">Вход</button>
+                    <button class="tab-btn" data-tab="register">Регистрация</button>
+                </div>
+
+                <!-- Форма входа -->
+                <div id="loginForm" class="tab-content active">
+                    <div class="input-group">
+                        <label>📧 Email</label>
+                        <input type="email" id="loginEmail" placeholder="ivan@mail.ru">
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="••••••">
+                    </div>
+                    <button id="btnLogin" class="btn btn-primary">Войти</button>
+                    <p id="loginError" class="error-message"></p>
+                </div>
+
+                <!-- Форма регистрации -->
+                <div id="registerForm" class="tab-content">
+                    <div class="input-group">
+                        <label>👤 ФИО</label>
+                        <input type="text" id="regFullName" placeholder="Иван Петров">
+                    </div>
+                    <div class="input-group">
+                        <label>📱 Телефон</label>
+                        <input type="tel" id="regPhone" placeholder="+7 999 123 45 67">
+                    </div>
+                    <div class="input-group">
+                        <label>📧 Email</label>
+                        <input type="email" id="regEmail" placeholder="ivan@mail.ru">
+                    </div>
+                    <div class="input-group">
+                        <label>📍 Регион</label>
+                        <select id="regRegion">
+                            <option value="Москва">Москва</option>
+                            <option value="Санкт-Петербург">Санкт-Петербург</option>
+                            <option value="Московская область">Московская область</option>
+                            <option value="Новосибирская область">Новосибирская область</option>
+                            <option value="Краснодарский край">Краснодарский край</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 Пароль</label>
+                        <input type="password" id="regPassword" placeholder="••••••">
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 Подтверждение пароля</label>
+                        <input type="password" id="regConfirmPassword" placeholder="••••••">
+                    </div>
+                    <button id="btnRegister" class="btn btn-primary">Зарегистрироваться</button>
+                    <p id="registerError" class="error-message"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Главное окно (дашборд) -->
+        <div id="dashboardContainer" class="container" style="display: none;">
+            <!-- Шапка -->
+            <div class="header">
+                <div class="logo-small">
+                    <span class="logo-icon">💰</span>
+                    <span>Мой налог. Профи</span>
+                </div>
+                <div class="user-info">
+                    <span id="userName" class="user-name"></span>
+                    <button id="btnLogout" class="btn-logout">Выйти</button>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Левая колонка - статистика -->
+                <div class="stats-column">
+                    <!-- Карточка дохода -->
+                    <div class="stat-card">
+                        <div class="stat-title">📊 ДОХОД ЗА ТЕКУЩИЙ МЕСЯЦ</div>
+                        <div class="stat-value" id="monthlyIncome">0 ₽</div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-row">
+                            <div class="stat-label">👤 От физических лиц</div>
+                            <div class="stat-value-small" id="incomeFromIndividuals">0 ₽</div>
+                        </div>
+                        <div class="stat-row">
+                            <div class="stat-label">🏢 От юридических лиц</div>
+                            <div class="stat-value-small" id="incomeFromCompanies">0 ₽</div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка налогов -->
+                    <div class="stat-card">
+                        <div class="stat-title">🧾 НАЛОГИ</div>
+                        <div class="stat-row-two">
+                            <div>
+                                <div class="stat-label">К уплате за месяц</div>
+                                <div class="stat-value-medium" id="taxAmount">0 ₽</div>
+                            </div>
+                            <div>
+                                <div class="stat-label">Общая задолженность</div>
+                                <div class="stat-value-medium" id="unpaidTax">0 ₽</div>
+                            </div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-row-two">
+                            <div>
+                                <div class="stat-label">📅 До следующего платежа</div>
+                                <div class="stat-value-medium" id="daysUntilPayment">0 дней</div>
+                            </div>
+                            <div>
+                                <div class="stat-label">🎁 Налоговый вычет</div>
+                                <div class="stat-value-medium text-green" id="remainingDeduction">10 000 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка годового лимита -->
+                    <div class="stat-card">
+                        <div class="stat-title">⚠ ГОДОВОЙ ЛИМИТ (2 400 000 ₽)</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                        </div>
+                        <div class="stat-row">
+                            <div class="stat-label">Использовано:</div>
+                            <div class="stat-value-small" id="limitInfo">0 ₽ (0%)</div>
+                        </div>
+                        <div id="limitWarning" class="limit-warning"></div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка - кнопки -->
+                <div class="actions-column">
+                    <button id="btnAddIncome" class="action-btn btn-green">+ ДОБАВИТЬ ДОХОД</button>
+                    <button id="btnViewIncomes" class="action-btn btn-blue">📋 ИСТОРИЯ ДОХОДОВ</button>
+                    <button id="btnViewTaxes" class="action-btn btn-orange">💰 НАЛОГИ И ПЛАТЕЖИ</button>
+                    <button id="btnSettings" class="action-btn btn-purple">⚙ НАСТРОЙКИ ПРОФИЛЯ</button>
+                    <button id="btnInfo" class="action-btn btn-gray">ℹ ИНФОРМАЦИЯ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно добавления дохода -->
+        <div id="incomeModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>➕ Добавление дохода</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>💰 Сумма (₽)</label>
+                        <input type="number" id="incomeAmount" placeholder="10000">
+                    </div>
+                    <div class="input-group">
+                        <label>👤 Тип плательщика</label>
+                        <select id="incomeSourceType">
+                            <option value="1">Физическое лицо (налог 4%)</option>
+                            <option value="2">Юридическое лицо/ИП (налог 6%)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>📛 Название плательщика</label>
+                        <input type="text" id="incomeSourceName" placeholder="ООО Ромашка">
+                    </div>
+                    <div class="input-group">
+                        <label>📝 Название услуги</label>
+                        <input type="text" id="incomeServiceName" placeholder="Разработка логотипа">
+                    </div>
+                    <div class="input-group">
+                        <label>📅 Дата</label>
+                        <input type="date" id="incomeDate">
+                    </div>
+                    <div class="input-group">
+                        <label>💳 Способ оплаты</label>
+                        <select id="incomeIsCash">
+                            <option value="false">Безналичный</option>
+                            <option value="true">Наличные</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSaveIncome" class="btn btn-primary">Сохранить</button>
+                    <button id="btnCancelIncome" class="btn btn-secondary">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно настроек -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚙ Настройки профиля</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>👤 ФИО</label>
+                        <input type="text" id="settingsFullName">
+                    </div>
+                    <div class="input-group">
+                        <label>📱 Телефон</label>
+                        <input type="tel" id="settingsPhone">
+                    </div>
+                    <div class="input-group">
+                        <label>📧 Email</label>
+                        <input type="email" id="settingsEmail">
+                    </div>
+                    <div class="input-group">
+                        <label>📍 Регион</label>
+                        <select id="settingsRegion">
+                            <option value="Москва">Москва</option>
+                            <option value="Санкт-Петербург">Санкт-Петербург</option>
+                            <option value="Московская область">Московская область</option>
+                            <option value="Новосибирская область">Новосибирская область</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSaveSettings" class="btn btn-primary">Сохранить</button>
+                    <button id="btnCancelSettings" class="btn btn-secondary">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
